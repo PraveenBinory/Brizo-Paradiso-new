@@ -1,12 +1,8 @@
 import Image from "next/image";
 import { Instrument_Serif,Merriweather } from "next/font/google";
 import CtaLink from "@/components/shared/CtaLink";
+import { headingFont } from "@/lib/fonts";
 
-const headingFont = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
 const descriptionFont = Merriweather({
   subsets: ["latin"],
   weight: "700",
@@ -18,8 +14,7 @@ export default function HeroSection() {
       id="home"
       aria-labelledby="hero-heading"
       className="
-        relative isolate min-h-svh
-        overflow-hidden bg-white
+        relative isolate min-h-svh overflow-hidden bg-cream
       "
     >
       {/* Background image */}

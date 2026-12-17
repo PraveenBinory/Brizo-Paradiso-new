@@ -7,12 +7,14 @@ interface CtaLinkProps {
   href: string;
   children: string;
   className?: string;
+    showIcon?: boolean;
 }
 
 export default function CtaLink({
   href,
   children,
   className,
+  showIcon = true,
 }: CtaLinkProps) {
   return (
     <Link
@@ -51,15 +53,17 @@ export default function CtaLink({
       </span>
 
       {/* Animated icon */}
-      <ArrowUpRight
-        className="
-          size-5 text-brand
-          transition-all duration-300
-          group-hover:rotate-12
-          group-hover:text-neutral-950
+      {showIcon && (
+        <ArrowUpRight
+          className="
+            size-5 text-brand
+            transition-all duration-300
+            group-hover:rotate-12
+            group-hover:text-neutral-950
           motion-reduce:transition-none
         "
       />
+      )}
     </Link>
   );
 }

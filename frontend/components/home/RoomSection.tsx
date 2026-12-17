@@ -7,7 +7,7 @@ export default function RoomsSection() {
     <section
       id="rooms"
       aria-labelledby="rooms-heading"
-      className="bg-cream-dark px-6 py-20 md:py-28 lg:py-32"
+      className="rooms-background px-6 py-20 md:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl">
 

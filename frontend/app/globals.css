@@ -58,10 +58,14 @@
 :root {
   /* Hotel brand colour */
   --hotel-accent: #31aab7;
-
- --hotel-cream: #faf9f6;
---hotel-cream-dark: #efe8d6;
-
+/* Hotel brand colours */
+--hotel-accent: #31aab7;
+--hotel-cream: #fdfbf7;
+--hotel-cream-dark: #efe6d2;
+--hotel-cream-light: #f6f1e5;
+--hotel-experience-start: #ebddc2;
+--hotel-experience-end: #efe5cf;
+ 
   /* Base colours */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -178,4 +182,22 @@
   html {
     scroll-behavior: auto;
   }
+}
+/* Rooms section background transition */
+.rooms-background {
+  background: linear-gradient(
+    to bottom,
+    var(--hotel-cream-dark) 0%,
+    var(--hotel-cream-light) 55%,
+    #ffffff 100%
+  );
+}
+
+/* Experiences section background */
+.experiences-background {
+  background: linear-gradient(
+    to bottom,
+    var(--hotel-experience-start),
+    var(--hotel-experience-end)
+  );
 }

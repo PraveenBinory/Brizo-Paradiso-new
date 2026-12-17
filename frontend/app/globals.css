@@ -197,7 +197,8 @@
 .experiences-background {
   background: linear-gradient(
     to bottom,
-    var(--hotel-experience-start),
-    var(--hotel-experience-end)
+    var(--hotel-experience-start) 0%,
+    var(--hotel-experience-end) 45%,
+    var(--hotel-cream) 100%
   );
 }

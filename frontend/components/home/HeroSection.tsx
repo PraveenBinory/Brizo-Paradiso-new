@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Instrument_Serif,Merriweather } from "next/font/google";
+import {Merriweather } from "next/font/google";
 import CtaLink from "@/components/shared/CtaLink";
 import { headingFont } from "@/lib/fonts";
 
@@ -77,10 +77,10 @@ export default function HeroSection() {
         Mirissa and Weligama.
         </p>
 
-        <div className="mt-8">
-          <CtaLink href="#contact">
+      <div className="mt-8">
+        <CtaLink href="#contact">
             Contact Us
-          </CtaLink>
+        </CtaLink>
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import AmenitiesSection from "@/components/home/AmenitiesSection";
 import ExperiencesSection from "@/components/home/ExperiencesSection";
 import StatsSection from "@/components/home/StatsSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import GallerySection from "@/components/home/GallerySection";
 export default function Home() {
   return (
     <div className="relative">
@@ -19,6 +20,7 @@ export default function Home() {
         <ExperiencesSection />
         <StatsSection />
         <TestimonialsSection />
+        <GallerySection />
       </main>
     </div>
   );

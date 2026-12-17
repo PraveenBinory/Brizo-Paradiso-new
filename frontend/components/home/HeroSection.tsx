@@ -1,86 +1,93 @@
 import Image from "next/image";
-import {Merriweather } from "next/font/google";
 import CtaLink from "@/components/shared/CtaLink";
 import { headingFont } from "@/lib/fonts";
 
-const descriptionFont = Merriweather({
-  subsets: ["latin"],
-  weight: "700",
-  display: "swap",
-});
 export default function HeroSection() {
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
       className="
-        relative isolate min-h-svh overflow-hidden bg-cream
+        relative isolate flex min-h-svh
+        items-center overflow-hidden bg-cream
       "
     >
       {/* Background image */}
       <Image
         src="/images/hero.jpg"
-        alt="Tropical pool at a boutique hotel near Polhena Beach"
+        alt="Brizo Paradiso Hotel swimming pool at night"
         fill
         preload
         sizes="100vw"
         className="object-cover object-center"
       />
 
-      {/* Soft overlay to improve text visibility */}
+      {/* Dark gradient overlay */}
       <div
         aria-hidden="true"
         className="hero-text-overlay absolute inset-0"
       />
 
-      {/* Bottom image fade */}
+      {/* Bottom fade */}
       <div
         aria-hidden="true"
         className="
           hero-bottom-fade pointer-events-none
-          absolute inset-x-0 bottom-0 h-[25%]
+          absolute inset-x-0 bottom-0 h-[12%]
         "
       />
 
       {/* Hero content */}
       <div
         className="
-          relative z-10 mx-auto flex max-w-5xl
-          flex-col items-center px-6
-          pb-36 pt-36 text-center
-          sm:pt-40 lg:pt-44
+          relative z-10 mx-auto w-full max-w-7xl
+          px-6 pb-24 pt-36
+          md:px-12 lg:pt-28
         "
       >
-        <h1
-          id="hero-heading"
-          className={`
-            ${headingFont.className}
-            max-w-4xl text-4xl leading-[1.1]
-            tracking-tight text-neutral-950
-            sm:text-5xl md:text-6xl lg:text-7xl
-          `}
-        >
-          A boutique hotel near Matara, Polhena beach
-        </h1>
+        <div className="max-w-3xl text-left">
 
-        <p
-        className={`
-            ${descriptionFont.className}
-            mt-6 max-w-2xl text-[17px]
-            leading-relaxed text-neutral-950
-            md:text-lg
-        `}
-        >
-        Easy access to a local family friendly beach
-        and yet few minutes away from popular attractions
-        such as Doctor House, Shimaguni, Madiha beach,
-        Mirissa and Weligama.
-        </p>
+          <h1
+            id="hero-heading"
+            className={`
+              ${headingFont.className}
+              text-4xl font-medium not-italic
+              leading-[1.15] text-white
+              sm:text-5xl md:text-6xl
+              lg:text-7xl
+            `}
+          >
+            A boutique hotel near Matara,
+            Polhena Beach
+          </h1>
 
-      <div className="mt-8">
-        <CtaLink href="#contact">
-            Contact Us
-        </CtaLink>
+          <p
+            className="
+              mt-6 max-w-xl
+              text-lg font-normal
+              leading-relaxed text-white/90
+              md:text-xl
+            "
+          >
+            Easy access to a local family friendly beach
+            and yet few minutes away from popular attractions
+            such as Doctor House, Shimaguni, Madiha Beach,
+            Mirissa and Weligama.
+          </p>
+
+          <div className="mt-8">
+            <CtaLink
+              href="#contact"
+              className="
+                bg-cream text-neutral-950
+                hover:bg-hover
+                hover:text-neutral-950
+              "
+            >
+              Contact Us
+            </CtaLink>
+          </div>
+
         </div>
       </div>
     </section>

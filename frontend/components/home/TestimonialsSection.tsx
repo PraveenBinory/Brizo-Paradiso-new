@@ -39,42 +39,29 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="bg-cream px-6 py-20 md:py-28 lg:py-32"
+      className="bg-cream px-6 py-14 md:py-20"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
         <div className="mx-auto max-w-5xl text-center">
-          <p
-            className="
-              mb-5 text-sm font-semibold
-              uppercase tracking-[0.2em]
-              text-brand
-            "
-          >
-            Testimonials
-          </p>
-
-          <h2
-            id="testimonials-heading"
-            className={`
-              ${headingFont.className}
-              text-5xl leading-tight
-              text-neutral-950
-              md:text-6xl lg:text-7xl
-            `}
-          >
-            Memorable Stays,{" "}
-            <span className="italic">
-              Meaningful Experiences
-            </span>
-          </h2>
+        <h2
+        id="testimonials-heading"
+        className={`
+            ${headingFont.className}
+            text-2xl font-medium not-italic
+            leading-[1.15] text-neutral-950
+            md:text-4xl lg:text-6xl
+        `}
+        >
+        Memorable Stays, Meaningful Experiences
+        </h2>
         </div>
 
         {/* Review carousel */}
         <div
           className="
-            mx-auto mt-14 max-w-4xl
+            mx-auto mt-10 max-w-4xl
             rounded-3xl bg-white
             shadow-[0_25px_60px_-30px_rgba(0,0,0,0.18)]
           "

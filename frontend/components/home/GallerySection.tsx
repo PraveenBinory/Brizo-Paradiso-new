@@ -15,10 +15,10 @@ export default function GallerySection() {
     >
       <div
         className="
-         rounded-3xl bg-gallery
-            px-6 py-12
-            md:px-12 md:py-16
-            lg:py-20
+          rounded-3xl bg-gallery
+          px-6 py-12
+          md:px-12 md:py-16
+          lg:py-20
         "
       >
         <div className="mx-auto max-w-7xl">
@@ -28,16 +28,13 @@ export default function GallerySection() {
             id="gallery-heading"
             className={`
               ${headingFont.className}
-              mx-auto max-w-3xl text-center
-              text-5xl leading-[1.05]
-              text-cream
-              md:text-6xl lg:text-7xl
+              mx-auto max-w-4xl text-center
+              text-4xl font-medium not-italic
+              leading-[1.15] text-cream
+              md:text-5xl lg:text-6xl
             `}
           >
-            A Glimpse Into{" "}
-            <span className="italic">
-              Brizo Paradiso
-            </span>
+            A Glimpse Into Brizo Paradiso
           </h2>
 
           {/* Photo gallery */}
@@ -64,13 +61,12 @@ export default function GallerySection() {
               className={buttonVariants({
                 variant: "outline",
                 className: `
-                  group h-14 rounded-full
+                  group h-12 rounded-full
                   border-white/60 bg-transparent
-                  px-8 text-xs font-semibold
-                  uppercase tracking-[0.15em]
+                  px-7 text-base font-medium
                   text-white
                   transition-colors duration-300
-                  hover:border-brand hover:bg-brand
+                  hover:border-hover hover:bg-hover
                   hover:text-neutral-950
                 `,
               })}
@@ -79,8 +75,8 @@ export default function GallerySection() {
 
               <ArrowUpRight
                 className="
-                  ml-2 size-4 text-brand
-                  transition-transform duration-300
+                  ml-2 size-5 text-hover
+                  transition-all duration-300
                   group-hover:-translate-y-1
                   group-hover:translate-x-1
                   group-hover:text-neutral-950

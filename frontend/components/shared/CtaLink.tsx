@@ -9,7 +9,7 @@ interface CtaLinkProps {
   href: string;
   children: string;
   className?: string;
-    showIcon?: boolean;
+  showIcon?: boolean;
 }
 
 export default function CtaLink({
@@ -21,34 +21,38 @@ export default function CtaLink({
   return (
     <Link
       href={href}
-       onClick={(event) => handleAnchorClick(event, href)}
+      onClick={(event) => handleAnchorClick(event, href)}
       className={cn(
         buttonVariants({ size: "lg" }),
-        "group h-12 overflow-hidden rounded-full px-7",
+        "group h-12 min-w-[150px] overflow-hidden rounded-full px-8",
         "bg-neutral-950 text-white",
-        "hover:bg-brand hover:text-neutral-950",
+        "font-sans text-lg font-medium not-italic",
+        "hover:bg-hover hover:text-neutral-950",
+        "focus-visible:bg-hover focus-visible:text-neutral-950",
         "transition-colors duration-300",
         className
       )}
     >
       {/* Animated button text */}
-      <span className="relative block h-5 overflow-hidden">
+      <span className="relative block h-7 overflow-hidden">
         <span
           className="
             flex flex-col
+            text-inherit font-medium
             transition-transform duration-300 ease-in-out
             group-hover:-translate-y-1/2
             group-focus-visible:-translate-y-1/2
+            motion-reduce:transform-none
             motion-reduce:transition-none
           "
         >
-          <span className="block h-5 leading-5">
+          <span className="block h-7 leading-7 text-inherit">
             {children}
           </span>
 
           <span
             aria-hidden="true"
-            className="block h-5 leading-5"
+            className="block h-7 leading-7 text-inherit"
           >
             {children}
           </span>
@@ -58,27 +62,35 @@ export default function CtaLink({
       {/* Animated icon */}
       {showIcon && (
         <ArrowUpRight
+          aria-hidden="true"
           className="
-            size-5 text-brand
+            size-5 text-hover
             transition-all duration-300
             group-hover:rotate-12
             group-hover:text-neutral-950
-          motion-reduce:transition-none
-        "
-      />
+            group-focus-visible:text-neutral-950
+            motion-reduce:transform-none
+            motion-reduce:transition-none
+          "
+        />
       )}
     </Link>
   );
 }
+
+/* Smooth navigation between homepage sections */
+
 function handleAnchorClick(
   event: React.MouseEvent<HTMLAnchorElement>,
   href: string
 ) {
   if (
+    event.defaultPrevented ||
     event.ctrlKey ||
     event.metaKey ||
     event.shiftKey ||
-    event.altKey
+    event.altKey ||
+    event.button !== 0
   ) {
     return;
   }

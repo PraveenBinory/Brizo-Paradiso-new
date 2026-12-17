@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  FaInstagram as Instagram,
-} from "react-icons/fa";
 
 import { headingFont } from "@/lib/fonts";
 import { footerImages, socialLinks } from "@/data/footer";
@@ -24,30 +21,18 @@ export default function FooterGallery() {
             md:justify-between
           "
         >
+          {/* Main heading */}
           <div>
-            <p
-              className="
-                mb-4 flex items-center gap-2
-                text-xs font-semibold uppercase
-                tracking-[0.2em] text-brand
-              "
-            >
-              <Instagram className="size-4" />
-              Brizo Paradiso
-            </p>
-
             <h2
               id="footer-gallery-heading"
               className={`
                 ${headingFont.className}
-                text-5xl leading-tight text-neutral-950
-                md:text-6xl lg:text-7xl
+                text-4xl font-medium not-italic
+                leading-[1.15] text-neutral-950
+                md:text-5xl lg:text-6xl
               `}
             >
-              Life at{" "}
-              <span className="italic">
-                Brizo Paradiso
-              </span>
+              Life at Brizo Paradiso
             </h2>
           </div>
 
@@ -68,10 +53,11 @@ export default function FooterGallery() {
                 className: `
                   group h-12 rounded-full
                   border-neutral-900 bg-transparent
-                  px-7 text-xs font-semibold uppercase
-                  tracking-[0.12em]
+                  px-7 text-base font-medium
+                  text-neutral-950
                   transition-colors duration-300
-                  hover:border-brand hover:bg-brand
+                  hover:border-hover hover:bg-hover
+                  hover:text-neutral-950
                 `,
               })}
             >
@@ -81,10 +67,11 @@ export default function FooterGallery() {
 
               <ArrowUpRight
                 className="
-                  ml-2 size-4
-                  transition-transform duration-300
+                  ml-2 size-5 text-hover-dark
+                  transition-all duration-300
                   group-hover:-translate-y-1
                   group-hover:translate-x-1
+                  group-hover:text-neutral-950
                 "
               />
             </Link>

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -19,6 +21,7 @@ export default function CtaLink({
   return (
     <Link
       href={href}
+       onClick={(event) => handleAnchorClick(event, href)}
       className={cn(
         buttonVariants({ size: "lg" }),
         "group h-12 overflow-hidden rounded-full px-7",
@@ -66,4 +69,38 @@ export default function CtaLink({
       )}
     </Link>
   );
+}
+function handleAnchorClick(
+  event: React.MouseEvent<HTMLAnchorElement>,
+  href: string
+) {
+  if (
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+
+  if (href.startsWith("#") || href.startsWith("/#")) {
+    const sectionId = href.split("#")[1];
+
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+      event.preventDefault();
+
+      section.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+          ? "instant"
+          : "smooth",
+        block: "start",
+      });
+
+      window.history.pushState(null, "", `#${sectionId}`);
+    }
+  }
 }

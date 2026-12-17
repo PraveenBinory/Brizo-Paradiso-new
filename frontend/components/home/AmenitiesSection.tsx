@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import {
   Waves,
   UtensilsCrossed,
@@ -53,32 +54,38 @@ export default function AmenitiesSection() {
   return (
     <section
       id="amenities"
-      aria-labelledby="amenities-heading"
-      className="bg-white px-6 py-20 md:py-28"
+      aria-label="Hotel amenities"
+      className="bg-white pt-8 pb-20 md:pt-12 md:pb-28"
     >
-      <div className="mx-auto max-w-7xl">
 
-        {/* Amenities background photograph */}
+      {/* Full-width amenities photograph */}
+      <div className="w-full px-2 md:px-3">
         <div
           className="
-            relative aspect-[4/3] w-full
-            overflow-hidden rounded-3xl
+            relative w-full
+            overflow-hidden rounded-2xl
+            aspect-[4/3]
             md:aspect-[16/7]
+            lg:aspect-[2.4/1]
+            md:rounded-3xl
           "
         >
           <Image
             src="/images/amenities.jpg"
             alt="Facilities at Brizo Paradiso Hotel"
             fill
-            sizes="(min-width: 1280px) 1280px, 100vw"
-            className="object-cover"
+            sizes="100vw"
+            className="object-cover object-center"
           />
         </div>
+      </div>
 
-        {/* Amenities grid */}
+      {/* Amenities grid */}
+      <div className="mx-auto mt-16 max-w-7xl px-6 md:mt-24">
+
         <div
           className="
-            mt-16 grid grid-cols-1
+            grid grid-cols-1
             gap-x-12 gap-y-16
             sm:grid-cols-2 lg:grid-cols-3
           "

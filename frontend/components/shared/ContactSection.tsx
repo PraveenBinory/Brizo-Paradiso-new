@@ -11,7 +11,6 @@ interface ContactSectionProps {
 export default function ContactSection({
   headingAs = "h2",
 }: ContactSectionProps) {
-
   const Heading = headingAs;
 
   return (
@@ -32,34 +31,27 @@ export default function ContactSection({
           lg:grid-cols-2 lg:gap-16
         "
       >
-
         {/* Left side */}
         <div>
-
           {/* Section heading */}
-          <p
-            className="
-              mb-4 text-sm font-semibold
-              uppercase tracking-[0.2em]
-              text-brand
-            "
-          >
-            Contact Us
-          </p>
-
           <Heading
             className={`
               ${headingFont.className}
-              text-5xl leading-tight
-              text-neutral-950
-              md:text-6xl lg:text-7xl
+              text-4xl font-medium not-italic
+              leading-[1.15] text-neutral-950
+              md:text-5xl lg:text-6xl
             `}
           >
-            Let's Plan{" "}
-            <span className="italic">Your Stay</span>
+            Let's Plan Your Stay
           </Heading>
 
-          <p className="mt-5 text-lg leading-relaxed text-neutral-600">
+          {/* Introduction */}
+          <p
+            className="
+              mt-5 text-xl font-medium
+              leading-relaxed text-neutral-700
+            "
+          >
             Have a question or planning a visit?
             Get in touch with our team and let us help
             you create a memorable stay.
@@ -70,12 +62,10 @@ export default function ContactSection({
 
           {/* Hotel contact information */}
           <ContactDetails />
-
         </div>
 
         {/* Right side */}
         <ContactMap />
-
       </div>
     </section>
   );

@@ -166,13 +166,17 @@ export default function RoomCard({ room }: RoomCardProps) {
               </span>
             )}
 
-            <CtaLink
-              href={room.bookingUrl}
-              showIcon={false}
-              className="uppercase tracking-widest"
-            >
-              Book Now
-            </CtaLink>
+           <CtaLink
+                href={room.bookingUrl}
+                showIcon={false}
+                className="
+                    h-9 min-w-0 px-5
+                    text-[13px] font-medium
+                    uppercase tracking-[0.06em]
+                "
+                >
+                Book Now
+                </CtaLink>
           </div>
         </div>
       </div>

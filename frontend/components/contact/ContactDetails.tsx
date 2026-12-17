@@ -7,10 +7,12 @@ export default function ContactDetails() {
   return (
     <div className="mt-10 border-t border-neutral-300 pt-8">
 
+      {/* Section heading */}
       <h3
         className={`
           ${headingFont.className}
-          text-4xl text-neutral-950
+          text-4xl font-medium not-italic
+          text-neutral-950
         `}
       >
         Contact Information
@@ -27,13 +29,18 @@ export default function ContactDetails() {
           />
 
           <div>
-            <p className="font-medium text-neutral-950">
+            <p className="text-xl  text-neutral-950">
               Visit Us
             </p>
 
-            <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+            <p className="mt-2 text-lg  text-neutral-900">
               {contactDetails.hotelName}
-              <br />
+            </p>
+
+            <p className="
+              mt-1 text-lg font-medium
+              leading-relaxed text-neutral-700
+            ">
               {contactDetails.address}
             </p>
           </div>
@@ -49,15 +56,17 @@ export default function ContactDetails() {
           />
 
           <div>
-            <p className="font-medium text-neutral-950">
+            <p className="text-xl  text-neutral-950">
               Call Us
             </p>
 
             <a
               href={contactDetails.phoneLink}
               className="
-                mt-1 inline-block text-sm text-neutral-600
-                transition-colors hover:text-brand
+                mt-2 inline-block text-lg 
+                text-neutral-800
+                transition-colors duration-300
+                hover:text-hover-dark
               "
             >
               {contactDetails.phone}
@@ -75,14 +84,28 @@ export default function ContactDetails() {
           />
 
           <div>
-            <p className="font-medium text-neutral-950">
+            <p className="text-xl  text-neutral-950">
               Check-in & Check-out
             </p>
 
-            <p className="mt-1 text-sm leading-relaxed text-neutral-600">
-              Check-in: {contactDetails.checkIn}
-              <br />
-              Check-out: {contactDetails.checkOut}
+            <p className="
+              mt-2 text-lg font-medium
+              leading-relaxed text-neutral-700
+            ">
+              Check-in:{" "}
+              <span className="text-neutral-950">
+                {contactDetails.checkIn}
+              </span>
+            </p>
+
+            <p className="
+              mt-1 text-lg font-medium
+              leading-relaxed text-neutral-700
+            ">
+              Check-out:{" "}
+              <span className=" text-neutral-950">
+                {contactDetails.checkOut}
+              </span>
             </p>
           </div>
 

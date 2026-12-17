@@ -213,7 +213,7 @@ export default function Footer() {
             className="
               mt-14 flex flex-col gap-4
               border-t border-white/15 pt-6
-              text-xs tracking-wide text-neutral-400
+              text-sm tracking-wide text-neutral-400
               md:flex-row md:items-center
               md:justify-between
             "
@@ -223,7 +223,7 @@ export default function Footer() {
             </p>
             <Link
               href="/"
-              className="transition-colors hover:text-brand"
+              className="transition-colors hover:text-brand text-sm"
             >
               Back to Home
             </Link>

@@ -18,16 +18,6 @@ export default function ExperiencesSection() {
 
         {/* Section heading */}
         <div className="mx-auto max-w-5xl text-center">
-          <p
-            className="
-              mb-5 text-sm font-semibold
-              uppercase tracking-[0.2em]
-              text-brand
-            "
-          >
-            Local Experiences
-          </p>
-
           <h2
             id="experiences-heading"
             className={`

@@ -65,36 +65,22 @@ export default function StatsSection() {
         >
           {/* Heading and description */}
           <div className="max-w-2xl">
-            <p
-              className="
-                mb-5 text-sm font-semibold
-                uppercase tracking-[0.2em]
-                text-brand
-              "
-            >
-              By the Numbers
-            </p>
-
             <h2
-              id="stats-heading"
-              className={`
-                ${headingFont.className}
-                text-5xl leading-[1.1]
-                text-white
-                md:text-6xl lg:text-7xl
-              `}
-            >
-              Small in size, rich in{" "}
-              <span className="italic">
-                hospitality.
-              </span>
+                className={`
+                    ${headingFont.className}
+                    text-4xl font-medium not-italic
+                    leading-[1.15] text-white
+                    md:text-5xl lg:text-6xl
+                `}
+                >
+                Small in size, rich in hospitality.
             </h2>
 
             <p
               className="
                 mt-6 max-w-xl text-base
                 leading-relaxed text-white/90
-                md:text-lg
+                md:text-2xl
               "
             >
               Experience personalised comfort and authentic
@@ -125,8 +111,8 @@ export default function StatsSection() {
                 {/* Statistic value */}
                 <p
                   className={`
-                    ${headingFont.className}
-                    text-5xl text-white
+                    font-sans text-4xl font-medium
+                    text-white
                     md:text-6xl lg:text-7xl
                   `}
                 >

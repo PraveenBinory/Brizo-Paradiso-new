@@ -35,14 +35,16 @@ const fields = [
 
 const inputStyles = `
   w-full rounded-xl border border-neutral-300
-  bg-white px-4 py-3.5 text-sm
-  text-neutral-950 placeholder:text-neutral-400
+  bg-white px-4 py-3.5
+  text-base font-normal
+  text-neutral-950
+  placeholder:text-neutral-500
   outline-none transition-colors duration-300
-  focus:border-brand focus:ring-1 focus:ring-brand
+  focus:border-hover-dark focus:ring-1
+  focus:ring-hover-dark
 `;
 
 export default function ContactForm() {
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -74,19 +76,22 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       className="mt-8 space-y-5"
     >
-
       {/* Input fields */}
       {fields.map((field) => (
         <div key={field.name} className="space-y-2">
-
           <label
             htmlFor={`contact-${field.name}`}
-            className="text-sm font-medium text-neutral-800"
+            className="
+              block text-lg font-medium
+              text-neutral-900
+            "
           >
             {field.label}
 
             {field.required && (
-              <span className="ml-1 text-brand">*</span>
+              <span className="ml-1 text-hover-dark">
+                *
+              </span>
             )}
           </label>
 
@@ -99,19 +104,23 @@ export default function ContactForm() {
             required={field.required}
             className={inputStyles}
           />
-
         </div>
       ))}
 
       {/* Enquiry message */}
       <div className="space-y-2">
-
         <label
           htmlFor="contact-message"
-          className="text-sm font-medium text-neutral-800"
+          className="
+            block text-lg font-medium
+            text-neutral-900
+          "
         >
           Your Question or Booking Enquiry
-          <span className="ml-1 text-brand">*</span>
+
+          <span className="ml-1 text-hover-dark">
+            *
+          </span>
         </label>
 
         <textarea
@@ -122,20 +131,22 @@ export default function ContactForm() {
           required
           className={`${inputStyles} resize-y`}
         />
-
       </div>
 
       {/* Submit button */}
       <Button
         type="submit"
         className="
-          group h-14 rounded-full
-          bg-neutral-950 px-8
-          text-sm font-medium text-white
+          group h-14 rounded-full px-8
+          bg-neutral-950
+          text-lg font-medium text-white
+          hover:bg-hover hover:text-neutral-950
+          focus-visible:bg-hover
+          focus-visible:text-neutral-950
           transition-colors duration-300
-          hover:bg-brand hover:text-neutral-950
         "
       >
+        {/* Animated button text */}
         <span className="relative overflow-hidden">
           <span
             className="
@@ -160,13 +171,30 @@ export default function ContactForm() {
           </span>
         </span>
 
-        <ArrowUpRight className="ml-2 size-4" />
+        {/* Animated arrow */}
+        <ArrowUpRight
+          aria-hidden="true"
+          className="
+            ml-2 size-5 text-hover
+            transition-all duration-300
+            group-hover:rotate-12
+            group-hover:text-neutral-950
+            group-focus-visible:text-neutral-950
+            motion-reduce:transform-none
+            motion-reduce:transition-none
+          "
+        />
       </Button>
 
-      <p className="text-xs text-neutral-500">
+      {/* WhatsApp instruction */}
+      <p
+        className="
+          text-lg font-medium
+          leading-relaxed text-neutral-700
+        "
+      >
         Your enquiry will open in WhatsApp for you to send.
       </p>
-
     </form>
   );
 }

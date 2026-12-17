@@ -56,11 +56,6 @@ export default function GalleryCard({
           md:text-sm
         "
       >
-        <span
-          aria-hidden="true"
-          className="h-px w-6 bg-brand"
-        />
-
         {image.title}
       </figcaption>
     </figure>

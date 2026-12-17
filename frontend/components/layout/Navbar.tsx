@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import CtaLink from "@/components/shared/CtaLink";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 const navigationLinks = [
   { label: "Home", href: "#home" },
@@ -18,43 +19,86 @@ const navigationLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <header
-      className="
-        absolute inset-x-0 top-0 z-30
-        bg-linear-to-b from-black/60 to-transparent
-      "
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 w-full",
+        "transition-all duration-500",
+        isScrolled
+          ? "bg-cream shadow-md"
+          : "bg-transparent bg-linear-to-b from-black/70 to-transparent"
+      )}
     >
       <div
-        className="
-          relative mx-auto flex h-24 max-w-7xl
-          items-center justify-between px-6 lg:px-12
-        "
+        className={cn(
+          "relative mx-auto flex max-w-7xl",
+          "items-center justify-between gap-6 px-6 lg:px-8",
+          "transition-all duration-300",
+          isScrolled ? "h-20" : "h-24"
+        )}
       >
-     {/* Hotel logo and branding */}
+        {/* Hotel logo and branding */}
         <Link
-        href="#home"
-        className="flex shrink-0 items-center gap-3"
+          href="#home"
+          onClick={() => setIsOpen(false)}
+          className="flex shrink-0 items-center gap-3"
         >
-        <Image
+          <Image
             src="/images/logo.png"
             alt="Brizo Paradiso Hotel logo"
             width={56}
             height={56}
             className="h-12 w-12 object-contain md:h-14 md:w-14"
-        />
+          />
 
-    <div className="flex flex-col">
-        <span className="text-lg font-semibold leading-tight text-white md:text-xl">
-        Brizo Paradiso Hotel
-        </span>
+          <div className="flex flex-col">
 
-        <span className="mt-1 text-xs font-normal tracking-wide text-white/90">
-        Polhena Beach, Sri Lanka
-        </span>
-    </div>
-    </Link>
+            {/* Hotel name */}
+            <span
+              className={cn(
+                "text-xl font-semibold leading-tight",
+                "md:text-2xl xl:text-[26px]",
+                "transition-colors duration-300",
+                isScrolled
+                  ? "text-neutral-950"
+                  : "text-white"
+              )}
+            >
+              Brizo Paradiso Hotel
+            </span>
+
+            {/* Hotel location */}
+            <span
+              className={cn(
+                "mt-1 text-[15px] font-medium tracking-wide",
+                "transition-colors duration-300",
+                isScrolled
+                  ? "text-neutral-950"
+                  : "text-white"
+              )}
+            >
+              Polhena Beach, Sri Lanka
+            </span>
+          </div>
+        </Link>
 
         {/* Navigation links */}
         <nav
@@ -62,9 +106,10 @@ export default function Navbar() {
           aria-label="Main navigation"
           className={cn(
             "absolute inset-x-4 top-full flex-col gap-6",
-            "rounded-2xl bg-neutral-950/95 p-6",
-            "md:static md:flex md:flex-row md:items-center",
-            "md:bg-transparent md:p-0",
+            "rounded-2xl bg-cream p-6 shadow-lg",
+            "lg:static lg:flex lg:flex-row lg:items-center",
+            "lg:gap-5 lg:bg-transparent lg:p-0 lg:shadow-none",
+            "xl:gap-7",
             isOpen ? "flex" : "hidden"
           )}
         >
@@ -73,35 +118,65 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="
-                text-sm font-medium text-white
-                transition-colors duration-300
-                hover:text-brand
-              "
+              className={cn(
+                "group relative whitespace-nowrap",
+                "text-lg font-medium not-italic",
+                "transition-colors duration-300",
+                isScrolled
+                  ? "text-neutral-950 hover:text-hover-dark"
+                  : "text-neutral-950 hover:text-hover-dark lg:text-white lg:hover:text-hover"
+              )}
             >
               {link.label}
+
+              {/* Animated golden underline */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute -bottom-1 left-0 h-0.5 w-0",
+                  "transition-all duration-300",
+                  "group-hover:w-full",
+                  "group-focus-visible:w-full",
+                  isScrolled
+                    ? "bg-hover-dark"
+                    : "bg-hover-dark lg:bg-hover"
+                )}
+              />
             </Link>
           ))}
 
-          <CtaLink href="#rooms">
-            Book Now
-          </CtaLink>
+          {/* Book Now button */}
+          <div onClick={() => setIsOpen(false)}>
+            <CtaLink
+              href="#rooms"
+              className="h-11 min-w-0 px-6 text-base"
+            >
+              Book Now
+            </CtaLink>
+          </div>
         </nav>
 
         {/* Mobile menu button */}
         <Button
           variant="ghost"
           size="icon"
-          className="
-            text-brand hover:bg-white/10
-            hover:text-white md:hidden
-          "
-          onClick={() => setIsOpen(!isOpen)}
+          className={cn(
+            "size-11 shrink-0 lg:hidden",
+            "transition-colors duration-300",
+            isScrolled
+              ? "text-neutral-950 hover:bg-hover/15 hover:text-hover-dark"
+              : "text-white hover:bg-white/10 hover:text-hover"
+          )}
+          onClick={() => setIsOpen((previous) => !previous)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           aria-controls="main-navigation"
         >
-          {isOpen ? <X /> : <Menu />}
+          {isOpen ? (
+            <X className="size-6" />
+          ) : (
+            <Menu className="size-6" />
+          )}
         </Button>
       </div>
     </header>

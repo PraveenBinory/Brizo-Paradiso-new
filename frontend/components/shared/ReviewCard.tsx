@@ -1,79 +1,89 @@
 import { Quote, Star } from "lucide-react";
 
-import { headingFont } from "@/lib/fonts";
 import type { Review } from "@/data/reviews";
+import { headingFont } from "@/lib/fonts";
 
 interface ReviewCardProps {
   review: Review;
 }
 
-export default function ReviewCard({
-  review,
-}: ReviewCardProps) {
+export default function ReviewCard({ review }: ReviewCardProps) {
   return (
     <article
       className="
-        flex min-h-[380px] flex-col
+        flex min-h-[280px] flex-col
         items-center justify-center
-        px-12 py-12 text-center
-        md:min-h-[420px] md:px-24
+        px-12 py-8 text-center
+        md:min-h-[320px] md:px-20 md:py-10
       "
     >
       {/* Quotation icon */}
       <Quote
         aria-hidden="true"
-        strokeWidth={1.5}
-        className="mb-8 size-12 text-brand"
+        strokeWidth={2}
+        className="
+          mb-5 size-9
+          text-[#C4A77D] fill-[#C4A77D]
+          md:size-10
+        "
       />
 
-      {/* Guest review */}
+      {/* Review content */}
       <blockquote
+        tabIndex={0}
         className={`
           ${headingFont.className}
-          max-w-3xl text-2xl
-          leading-snug text-neutral-950
-          md:text-3xl lg:text-4xl
+          max-h-[220px] w-full max-w-3xl
+          overflow-y-auto px-2
+          text-lg font-normal not-italic
+          leading-relaxed text-neutral-800
+          md:max-h-[180px] md:text-xl
         `}
       >
         {review.comment}
       </blockquote>
 
-      {/* Star rating */}
+      {/* Rating stars */}
+     
       <div
-        aria-label={`${review.rating} out of 5 stars`}
-        className="mt-8 flex items-center gap-2"
-      >
-        {Array.from({ length: 5 }, (_, index) => (
-          <Star
-            key={index}
-            aria-hidden="true"
-            strokeWidth={1.5}
-            className={
-              index < review.rating
-                ? "size-5 text-brand"
-                : "size-5 text-neutral-300"
+    className="mt-6 flex items-center justify-center gap-2"
+    aria-label={`${review.rating} out of 5 stars`}
+    >
+    {Array.from({ length: 5 }, (_, index) => (
+        <Star
+        key={index}
+        aria-hidden="true"
+        strokeWidth={2}
+        className={`
+            size-5 md:size-6
+            ${
+            index < review.rating
+                ? "fill-[#C4A77D] text-[#C4A77D]"
+                : "fill-transparent text-[#C4A77D]"
             }
-          />
-        ))}
-      </div>
+        `}
+        />
+    ))}
+    </div>
 
-      {/* Guest name */}
+      {/* Reviewer name */}
       <p
         className="
           mt-5 text-sm font-semibold
-          uppercase tracking-[0.2em]
+          uppercase tracking-[0.12em]
           text-neutral-950
+          md:text-base
         "
       >
         {review.name}
       </p>
 
-      {/* Guest type */}
+      {/* Review platform */}
       <p
         className="
-          mt-2 text-xs font-medium
-          uppercase tracking-widest
-          text-neutral-500
+          mt-2 text-base font-medium
+          uppercase tracking-wide
+          text-neutral-950
         "
       >
         {review.guestType}

@@ -11,6 +11,7 @@
 @theme inline {
   --color-brand: var(--hotel-accent);
   --color-cream: var(--hotel-cream);
+  --color-cream-dark: var(--hotel-cream-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -58,7 +59,8 @@
   /* Hotel brand colour */
   --hotel-accent: #31aab7;
 
-  --hotel-cream: #f5f2e9;
+ --hotel-cream: #faf9f6;
+--hotel-cream-dark: #efe8d6;
 
   /* Base colours */
   --background: oklch(1 0 0);

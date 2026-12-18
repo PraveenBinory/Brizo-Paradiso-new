@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import GalleryCard from "@/components/shared/GalleryCard";
 import { galleryImages } from "@/data/gallery";
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 
 export default function GallerySection() {
   return (
@@ -23,13 +23,13 @@ export default function GallerySection() {
       >
         <div className="mx-auto max-w-7xl">
 
-          {/* Section heading */}
+          {/* Section heading - EB Garamond */}
           <h2
             id="gallery-heading"
             className={`
               ${headingFont.className}
               mx-auto max-w-4xl text-center
-              text-4xl font-medium not-italic
+              text-4xl font-normal not-italic
               leading-[1.15] text-cream
               md:text-5xl lg:text-6xl
             `}
@@ -54,16 +54,17 @@ export default function GallerySection() {
             ))}
           </div>
 
-          {/* View full gallery button */}
+          {/* View full gallery button - DM Sans */}
           <div className="mt-14 flex justify-center">
             <Link
               href="/gallery"
               className={buttonVariants({
                 variant: "outline",
                 className: `
+                  ${bodyFont.className}
                   group h-12 rounded-full
                   border-white/60 bg-transparent
-                  px-7 text-base font-medium
+                  px-7 text-base font-medium not-italic
                   text-white
                   transition-colors duration-300
                   hover:border-hover hover:bg-hover

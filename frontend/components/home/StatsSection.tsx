@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
 const statistics = [
@@ -63,25 +63,32 @@ export default function StatsSection() {
             md:px-12 md:pt-24
           "
         >
+
           {/* Heading and description */}
           <div className="max-w-2xl">
+
+            {/* Heading - EB Garamond */}
             <h2
-                className={`
-                    ${headingFont.className}
-                    text-4xl font-medium not-italic
-                    leading-[1.15] text-white
-                    md:text-5xl lg:text-6xl
-                `}
-                >
-                Small in size, rich in hospitality.
+              id="stats-heading"
+              className={`
+                ${headingFont.className}
+                text-4xl font-normal not-italic
+                leading-[1.15] text-white
+                md:text-5xl lg:text-6xl
+              `}
+            >
+              Small in size, rich in hospitality.
             </h2>
 
+            {/* Description - DM Sans */}
             <p
-              className="
+              className={`
+                ${bodyFont.className}
                 mt-6 max-w-xl text-base
+                font-normal not-italic
                 leading-relaxed text-white/90
                 md:text-2xl
-              "
+              `}
             >
               Experience personalised comfort and authentic
               Sri Lankan hospitality, just moments from
@@ -108,27 +115,31 @@ export default function StatsSection() {
                     "lg:border-l lg:border-white/25"
                 )}
               >
-                {/* Statistic value */}
+
+                {/* Statistic value - DM Sans */}
                 <p
                   className={`
-                    font-sans text-4xl font-medium
-                    text-white
+                    ${bodyFont.className}
+                    text-4xl font-medium not-italic
+                    tabular-nums text-white
                     md:text-6xl lg:text-7xl
                   `}
                 >
                   {stat.value}
                 </p>
 
-                {/* Statistic label */}
+                {/* Statistic label - DM Sans */}
                 <p
-                  className="
-                    mt-3 text-xs font-semibold
+                  className={`
+                    ${bodyFont.className}
+                    mt-3 text-xs font-medium not-italic
                     uppercase tracking-widest
                     text-white/80
-                  "
+                  `}
                 >
                   {stat.label}
                 </p>
+
               </div>
             ))}
           </div>

@@ -2,7 +2,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import ContactDetails from "@/components/contact/ContactDetails";
 import ContactMap from "@/components/contact/ContactMap";
 
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 
 interface ContactSectionProps {
   headingAs?: "h1" | "h2";
@@ -33,24 +33,26 @@ export default function ContactSection({
       >
         {/* Left side */}
         <div>
-          {/* Section heading */}
+
+          {/* Section heading - EB Garamond */}
           <Heading
             className={`
               ${headingFont.className}
-              text-4xl font-medium not-italic
+              text-4xl font-normal not-italic
               leading-[1.15] text-neutral-950
               md:text-5xl lg:text-6xl
             `}
           >
-            Let's Plan Your Stay
+            Let&apos;s Plan Your Stay
           </Heading>
 
-          {/* Introduction */}
+          {/* Introduction - DM Sans */}
           <p
-            className="
-              mt-5 text-xl font-medium
+            className={`
+              ${bodyFont.className}
+              mt-5 text-xl font-normal not-italic
               leading-relaxed text-neutral-700
-            "
+            `}
           >
             Have a question or planning a visit?
             Get in touch with our team and let us help
@@ -62,10 +64,12 @@ export default function ContactSection({
 
           {/* Hotel contact information */}
           <ContactDetails />
+
         </div>
 
         {/* Right side */}
         <ContactMap />
+
       </div>
     </section>
   );

@@ -11,13 +11,14 @@ export default function RoomsSection() {
     >
       <div className="mx-auto max-w-7xl">
 
-        {/* Section heading */}
+        {/* Section heading - EB Garamond */}
         <h2
           id="rooms-heading"
           className={`
             ${headingFont.className}
-            mb-12 text-center text-5xl
-            text-neutral-950
+            mb-12 text-center
+            text-5xl font-normal not-italic
+            leading-[1.15] text-neutral-950
             md:text-6xl lg:text-7xl
           `}
         >

@@ -1,13 +1,8 @@
 import Image from "next/image";
-import {
-  Ruler,
-  Bath,
-  BedDouble,
-  Users,
-} from "lucide-react";
+import { Users } from "lucide-react";
 
 import CtaLink from "@/components/shared/CtaLink";
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 import type { Room } from "@/data/rooms";
 
 interface RoomCardProps {
@@ -15,36 +10,17 @@ interface RoomCardProps {
 }
 
 export default function RoomCard({ room }: RoomCardProps) {
-  const features = [
-    {
-      icon: Ruler,
-      label: `${room.area} m²`,
-    },
-    {
-      icon: Bath,
-      label: `${room.bathrooms} Bathroom${
-        room.bathrooms > 1 ? "s" : ""
-      }`,
-    },
-    {
-      icon: BedDouble,
-      label: room.beds,
-    },
-    {
-      icon: Users,
-      label: `${room.guests} Guests`,
-    },
-  ];
-
   return (
     <article
-      className="
+      className={`
+        ${bodyFont.className}
         flex h-full flex-col rounded-3xl
-        bg-white p-4
+        bg-white p-4 not-italic
         transition-shadow duration-300
         hover:shadow-lg
-      "
+      `}
     >
+
       {/* Room image */}
       <div
         className="
@@ -67,118 +43,122 @@ export default function RoomCard({ room }: RoomCardProps) {
             group-hover:scale-105
           "
         />
-
-        {/* Room category badge */}
-        <span
-          className="
-            absolute left-4 top-4
-            rounded-full bg-white
-            px-4 py-2 text-xs font-semibold
-            uppercase tracking-widest
-            text-neutral-950
-          "
-        >
-          {room.badge}
-        </span>
       </div>
 
       {/* Room information */}
       <div className="flex flex-1 flex-col px-2 pb-3 pt-6">
 
-        {/* Room name */}
+        {/* Room name - EB Garamond */}
         <h3
           className={`
             ${headingFont.className}
-            text-3xl text-neutral-950
+            text-3xl font-normal not-italic
+            text-neutral-950
             lg:text-4xl
           `}
         >
           {room.name}
         </h3>
 
-        {/* Room description */}
+        {/* Room description - DM Sans */}
         <p
           className="
-            mt-4 text-base leading-relaxed
-            text-neutral-600 md:text-lg
+            mt-4 text-base font-normal
+            leading-relaxed text-neutral-600
+            md:text-lg
           "
         >
           {room.description}
         </p>
 
-        {/* Room facilities */}
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
-          {features.map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex items-center gap-2"
-            >
-              <Icon className="size-4 shrink-0 text-brand" />
+        {/* Guest capacity */}
+        <div className="mt-5 flex items-center gap-2">
 
-              <span
-                className="
-                  text-xs font-semibold uppercase
-                  tracking-wider text-neutral-600
-                "
-              >
-                {label}
-              </span>
-            </div>
-          ))}
+          <Users
+            aria-hidden="true"
+            className="size-5 shrink-0 text-brand"
+            strokeWidth={1.5}
+          />
+
+          <span
+            className="
+              text-base font-medium
+              text-neutral-700
+            "
+          >
+            {room.guests} {room.guests === 1 ? "Guest" : "Guests"}
+          </span>
+
         </div>
 
-        {/* Keep the price and button aligned */}
+        {/* Price and booking button */}
         <div className="mt-auto pt-6">
 
           {/* Divider */}
           <div className="border-t border-neutral-200" />
 
-          {/* Price and booking button */}
           <div
             className="
               mt-5 flex flex-wrap items-center
               justify-between gap-3
             "
           >
-            {room.price !== null ? (
-              <div className="flex items-baseline gap-2">
-                <span
-                  className={`
-                    ${headingFont.className}
-                    text-4xl text-neutral-950
-                  `}
-                >
-                  ${room.price}
-                </span>
+           {room.price !== null ? (
+  <div>
 
-                <span
-                  className="
-                    text-xs font-medium uppercase
-                    tracking-wider text-neutral-500
-                  "
-                >
-                  / Night
-                </span>
-              </div>
-            ) : (
-              <span className="text-sm text-neutral-600">
-                Price on request
-              </span>
-            )}
+        {/* Room price */}
+        <div className="flex flex-wrap items-baseline gap-2">
 
-           <CtaLink
-                href={room.bookingUrl}
-                showIcon={false}
-                className="
-                    h-9 min-w-0 px-5
-                    text-[13px] font-medium
-                    uppercase tracking-[0.06em]
-                "
-                >
-                Book Now
-                </CtaLink>
+          <span
+            className="
+              text-2xl font-medium
+              tabular-nums text-neutral-950
+            "
+          >
+            {room.price.toLocaleString("en-LK")} LKR
+          </span>
+
+          <span
+            className="
+              text-xs font-medium uppercase
+              tracking-wider text-neutral-500
+            "
+          >
+            / Night
+          </span>
+
+        </div>
+
+        {/* Seasonal pricing period */}
+        {room.pricePeriod && (
+          <p className="mt-2 text-xs font-normal text-neutral-600">
+            {room.pricePeriod}
+          </p>
+        )}
+
+        </div>
+      ) : (
+        <span className="text-sm text-neutral-600">
+          Price on request
+        </span>
+      )}
+
+            {/* Book Now button */}
+            <CtaLink
+              href={room.bookingUrl}
+              showIcon={false}
+              className="
+                h-9 min-w-0 px-5
+                text-[13px] font-medium
+                uppercase tracking-[0.06em]
+              "
+            >
+              Book Now
+            </CtaLink>
+
           </div>
         </div>
+
       </div>
     </article>
   );

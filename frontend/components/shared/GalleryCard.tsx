@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { bodyFont } from "@/lib/fonts";
 import type { GalleryImage } from "@/data/gallery";
 
 interface GalleryCardProps {
@@ -18,15 +19,16 @@ export default function GalleryCard({
         ${featured ? "md:col-span-2" : ""}
       `}
     >
+
       {/* Gallery image */}
       <div
         className={`
           relative overflow-hidden rounded-2xl
           ${
             featured
-                ? "h-[220px] md:h-[320px] lg:h-[360px]"
-                : "h-[180px] md:h-[220px] lg:h-[240px]"
-            }
+              ? "h-[220px] md:h-[320px] lg:h-[360px]"
+              : "h-[180px] md:h-[220px] lg:h-[240px]"
+          }
         `}
       >
         <Image
@@ -47,17 +49,19 @@ export default function GalleryCard({
         />
       </div>
 
-      {/* Image caption */}
+      {/* Image caption - DM Sans */}
       <figcaption
-        className="
+        className={`
+          ${bodyFont.className}
           mt-4 flex items-center gap-3
-          text-xs font-medium uppercase
+          text-xs font-medium not-italic uppercase
           tracking-[0.15em] text-white
           md:text-sm
-        "
+        `}
       >
         {image.title}
       </figcaption>
+
     </figure>
   );
 }

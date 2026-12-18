@@ -1,6 +1,7 @@
 import ExperienceCard from "@/components/shared/ExperienceCard";
 import CtaLink from "@/components/shared/CtaLink";
-import { headingFont } from "@/lib/fonts";
+
+import { headingFont, bodyFont } from "@/lib/fonts";
 import { experiences } from "@/data/experiences";
 
 export default function ExperiencesSection() {
@@ -16,20 +17,18 @@ export default function ExperiencesSection() {
     >
       <div className="mx-auto max-w-7xl">
 
-        {/* Section heading */}
+        {/* Section heading - EB Garamond */}
         <div className="mx-auto max-w-5xl text-center">
           <h2
             id="experiences-heading"
             className={`
               ${headingFont.className}
-              text-5xl leading-tight text-neutral-950
-              md:text-6xl lg:text-7xl
+              text-4xl font-normal not-italic
+              leading-[1.15] text-neutral-950
+              md:text-5xl lg:text-6xl
             `}
           >
-            Discover the beauty of Sri Lanka&apos;s{" "}
-            <span className="italic">
-              southern coast
-            </span>
+            Discover the beauty of Sri Lanka&apos;s southern coast
           </h2>
         </div>
 
@@ -48,9 +47,15 @@ export default function ExperiencesSection() {
           ))}
         </div>
 
-        {/* Explore more */}
+        {/* Explore more button - DM Sans */}
         <div className="mt-12 flex justify-center">
-          <CtaLink href="/experiences">
+          <CtaLink
+            href="/experiences"
+            className={`
+              ${bodyFont.className}
+              font-medium not-italic
+            `}
+          >
             Explore Experiences
           </CtaLink>
         </div>

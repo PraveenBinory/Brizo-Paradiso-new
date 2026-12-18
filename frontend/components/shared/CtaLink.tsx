@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+
 import { buttonVariants } from "@/components/ui/button";
+import { bodyFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
 interface CtaLinkProps {
@@ -24,12 +26,21 @@ export default function CtaLink({
       onClick={(event) => handleAnchorClick(event, href)}
       className={cn(
         buttonVariants({ size: "lg" }),
+
+        bodyFont.className,
+
         "group h-12 min-w-[150px] overflow-hidden rounded-full px-8",
+
         "bg-neutral-950 text-white",
-        "font-sans text-lg font-medium not-italic",
+
+        "text-lg font-medium not-italic",
+
         "hover:bg-hover hover:text-neutral-950",
+
         "focus-visible:bg-hover focus-visible:text-neutral-950",
+
         "transition-colors duration-300",
+
         className
       )}
     >

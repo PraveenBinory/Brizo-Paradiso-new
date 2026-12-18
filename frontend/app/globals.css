@@ -21,9 +21,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+--font-sans: var(--font-hotel-body);
+--font-heading: var(--font-hotel-heading);
+--font-mono: monospace;
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -146,23 +146,46 @@
 /* ========================================
    Global Base Styles
 ======================================== */
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
   html {
-    @apply font-sans;
+    font-family: var(--font-hotel-body), sans-serif;
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
   }
 
+  /* Default website font: DM Sans */
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-hotel-body), sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* All headings: EB Garamond */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-hotel-heading), serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  /* Buttons and form elements: DM Sans */
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-hotel-body), sans-serif;
+    font-style: normal;
   }
 }
-
 /* ========================================
    Hero Section
 ======================================== */

@@ -57,10 +57,13 @@ export default function ExperienceCard({
           px-2 py-5
         "
       >
+
+        {/* Card heading - EB Garamond */}
         <h3
           className={`
             ${headingFont.className}
-            text-2xl text-neutral-950
+            text-2xl font-normal not-italic
+            text-neutral-950
             md:text-3xl
           `}
         >
@@ -90,6 +93,7 @@ export default function ExperienceCard({
             "
           />
         </span>
+
       </div>
     </Link>
   );

@@ -9,7 +9,7 @@ import {
   Plane,
 } from "lucide-react";
 
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 
 const amenities = [
   {
@@ -95,6 +95,8 @@ export default function AmenitiesSection() {
               key={title}
               className="group flex flex-col items-center text-center"
             >
+
+              {/* Amenity icon */}
               <Icon
                 aria-hidden="true"
                 strokeWidth={1.5}
@@ -107,25 +109,31 @@ export default function AmenitiesSection() {
                 "
               />
 
+              {/* Heading - EB Garamond */}
               <h3
                 className={`
                   ${headingFont.className}
-                  text-3xl text-neutral-950
+                  text-3xl font-normal not-italic
+                  text-neutral-950
                   md:text-4xl
                 `}
               >
                 {title}
               </h3>
 
+              {/* Description - DM Sans */}
               <p
-                className="
+                className={`
+                  ${bodyFont.className}
                   mt-3 max-w-sm text-base
+                  font-normal not-italic
                   leading-relaxed text-neutral-600
                   md:text-lg
-                "
+                `}
               >
                 {description}
               </p>
+
             </article>
           ))}
         </div>

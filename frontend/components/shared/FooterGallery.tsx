@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { headingFont } from "@/lib/fonts";
+import { headingFont, bodyFont } from "@/lib/fonts";
 import { footerImages, socialLinks } from "@/data/footer";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -21,13 +21,14 @@ export default function FooterGallery() {
             md:justify-between
           "
         >
-          {/* Main heading */}
+
+          {/* Main heading - EB Garamond */}
           <div>
             <h2
               id="footer-gallery-heading"
               className={`
                 ${headingFont.className}
-                text-4xl font-medium not-italic
+                text-4xl font-normal not-italic
                 leading-[1.15] text-neutral-950
                 md:text-5xl lg:text-6xl
               `}
@@ -36,7 +37,7 @@ export default function FooterGallery() {
             </h2>
           </div>
 
-          {/* Follow us button */}
+          {/* Follow us button - DM Sans */}
           <div>
             <Link
               href={socialLinks.instagram || "/#gallery"}
@@ -51,9 +52,10 @@ export default function FooterGallery() {
               className={buttonVariants({
                 variant: "outline",
                 className: `
+                  ${bodyFont.className}
                   group h-12 rounded-full
                   border-neutral-900 bg-transparent
-                  px-7 text-base font-medium
+                  px-7 text-base font-medium not-italic
                   text-neutral-950
                   transition-colors duration-300
                   hover:border-hover hover:bg-hover
